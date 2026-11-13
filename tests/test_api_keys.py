@@ -15,7 +15,7 @@ async def test_generate_api_key_valid_plan():
     assert api_key is not None
     assert api_key.startswith("sk_")
     is_member = await redis_db.sismember("apikeys:active", api_key)
-    assert is_member is True
+    assert bool(is_member) is True
 
 @pytest.mark.asyncio
 async def test_generate_api_key_invalid_plan():
@@ -51,4 +51,4 @@ async def test_revoke_key():
     
     # Should not be in active set
     is_member = await redis_db.sismember("apikeys:active", api_key)
-    assert is_member is False
+    assert bool(is_member) is False

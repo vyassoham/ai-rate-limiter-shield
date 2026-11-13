@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     # Redis configuration
@@ -20,7 +20,6 @@ class Settings(BaseSettings):
     VIOLATION_LIMIT: int = 3
     BLOCK_DURATION: int = 600
     
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()

@@ -37,6 +37,16 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_event():
+    # Verify Redis connection on startup
+    try:
+        await asyncio.wait_for(redis_db.ping(), timeout=2.0)
+        print("✅ Redis connection established successfully.")
+    except Exception:
+        print("\n" + "=" * 70)
+        print(f"⚠️  NOTICE: Redis instance at {settings.REDIS_HOST}:{settings.REDIS_PORT} is not reachable.")
+        print("   Rate limiting, blocking, and ML telemetry require an active Redis service.")
+        print("   Start Redis with Docker:   docker compose up -d redis")
+        print("=" * 70 + "\n")
     # Start ML background task
     asyncio.create_task(ml_background_task())
 
